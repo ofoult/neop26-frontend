@@ -255,7 +255,11 @@
   "Event": {
     "keepExploring": "Odkrywaj dalej",
     "moreLikeThis": "Więcej podobnych",
-    "metaTitle": "Bilety {title} — {venue}, {city}"
+    "metaTitle": "Bilety {title} — {venue}, {city}",
+    "aboutTitle": "O wydarzeniu",
+    "otherDates": "Inne terminy: {artist}",
+    "allArtistDates": "Wszystkie terminy: {artist}",
+    "moreGenre": "Więcej wydarzeń: {genre}"
   },
   "StaticPages": {
     "aboutBody": "neop to platforma z biletami na najlepsze wydarzenia na żywo na świecie — koncerty, festiwale, sport i teatr. Współpracujemy wyłącznie ze zweryfikowanymi sprzedawcami, a każde zamówienie objęte jest naszą gwarancją 100%.",

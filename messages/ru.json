@@ -255,7 +255,11 @@
   "Event": {
     "keepExploring": "Продолжить изучение",
     "moreLikeThis": "Похожие мероприятия",
-    "metaTitle": "Билеты {title} — {venue}, {city}"
+    "metaTitle": "Билеты {title} — {venue}, {city}",
+    "aboutTitle": "О мероприятии",
+    "otherDates": "Другие даты: {artist}",
+    "allArtistDates": "Все даты: {artist}",
+    "moreGenre": "Ещё события: {genre}"
   },
   "StaticPages": {
     "aboutBody": "neop — это торговая площадка для билетов на лучшие живые мероприятия в мире: концерты, фестивали, спорт и театр. Мы работаем только с проверенными продавцами, и каждый заказ защищён нашей гарантией 100%.",

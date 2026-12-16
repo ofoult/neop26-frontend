@@ -255,7 +255,11 @@
   "Event": {
     "keepExploring": "استمر في الاستكشاف",
     "moreLikeThis": "المزيد مثل هذا",
-    "metaTitle": "تذاكر {title} — {venue}، {city}"
+    "metaTitle": "تذاكر {title} — {venue}، {city}",
+    "aboutTitle": "معلومات عن الحدث",
+    "otherDates": "مواعيد أخرى لـ {artist}",
+    "allArtistDates": "كل مواعيد {artist}",
+    "moreGenre": "المزيد من فعاليات {genre}"
   },
   "StaticPages": {
     "aboutBody": "neop هي سوق لتذاكر أفضل الفعاليات الحية في العالم — حفلات موسيقية، مهرجانات، رياضة ومسرح. نتعامل فقط مع بائعين موثّقين، وكل طلب مشمول بضمان 100% الخاص بنا.",

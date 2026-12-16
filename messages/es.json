@@ -255,7 +255,11 @@
   "Event": {
     "keepExploring": "Sigue explorando",
     "moreLikeThis": "También te puede gustar",
-    "metaTitle": "Entradas {title} — {venue}, {city}"
+    "metaTitle": "Entradas {title} — {venue}, {city}",
+    "aboutTitle": "Información del evento",
+    "otherDates": "Otras fechas de {artist}",
+    "allArtistDates": "Todas las fechas de {artist}",
+    "moreGenre": "Más eventos de {genre}"
   },
   "StaticPages": {
     "aboutBody": "neop es un mercado de entradas para los mejores eventos en vivo del mundo: conciertos, festivales, deporte y teatro. Trabajamos solo con vendedores verificados, y cada pedido está cubierto por nuestra garantía del 100 %.",

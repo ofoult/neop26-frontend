@@ -255,7 +255,11 @@
   "Event": {
     "keepExploring": "המשיכו לגלות",
     "moreLikeThis": "אולי יעניין אתכם גם",
-    "metaTitle": "כרטיסים ל-{title} — {venue}, {city}"
+    "metaTitle": "כרטיסים ל-{title} — {venue}, {city}",
+    "aboutTitle": "מידע על האירוע",
+    "otherDates": "מועדים נוספים של {artist}",
+    "allArtistDates": "כל המועדים של {artist}",
+    "moreGenre": "עוד אירועי {genre}"
   },
   "StaticPages": {
     "aboutBody": "neop הוא שוק לכרטיסים לאירועים החיים הטובים בעולם — הופעות, פסטיבלים, ספורט ותיאטרון. אנו עובדים רק עם מוכרים מאומתים, וכל הזמנה מכוסה בהבטחת ה-100% שלנו.",

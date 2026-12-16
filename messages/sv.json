@@ -255,7 +255,11 @@
   "Event": {
     "keepExploring": "Fortsätt utforska",
     "moreLikeThis": "Mer i samma stil",
-    "metaTitle": "{title} biljetter — {venue}, {city}"
+    "metaTitle": "{title} biljetter — {venue}, {city}",
+    "aboutTitle": "Om evenemanget",
+    "otherDates": "Andra datum för {artist}",
+    "allArtistDates": "Alla datum för {artist}",
+    "moreGenre": "Fler {genre}-evenemang"
   },
   "StaticPages": {
     "aboutBody": "neop är en marknadsplats för biljetter till världens bästa liveevenemang — konserter, festivaler, sport och teater. Vi arbetar bara med verifierade säljare, och varje beställning täcks av vår 100 % garanti.",

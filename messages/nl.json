@@ -255,7 +255,11 @@
   "Event": {
     "keepExploring": "Blijf ontdekken",
     "moreLikeThis": "Meer zoals dit",
-    "metaTitle": "{title} tickets — {venue}, {city}"
+    "metaTitle": "{title} tickets — {venue}, {city}",
+    "aboutTitle": "Over dit evenement",
+    "otherDates": "Andere data van {artist}",
+    "allArtistDates": "Alle data van {artist}",
+    "moreGenre": "Meer {genre}-evenementen"
   },
   "StaticPages": {
     "aboutBody": "neop is een marktplaats voor tickets voor de beste live-evenementen ter wereld — concerten, festivals, sport en theater. We werken uitsluitend met geverifieerde verkopers en elke bestelling valt onder onze 100% garantie.",

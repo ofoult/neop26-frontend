@@ -255,7 +255,11 @@
   "Event": {
     "keepExploring": "Fedezz fel továbbiakat",
     "moreLikeThis": "Hasonlók",
-    "metaTitle": "{title} jegyek — {venue}, {city}"
+    "metaTitle": "{title} jegyek — {venue}, {city}",
+    "aboutTitle": "Az eseményről",
+    "otherDates": "{artist} további időpontjai",
+    "allArtistDates": "{artist} összes időpontja",
+    "moreGenre": "További {genre} események"
   },
   "StaticPages": {
     "aboutBody": "A neop egy piactér a világ legjobb élő eseményeire szóló jegyekhez — koncertek, fesztiválok, sport és színház. Kizárólag ellenőrzött eladókkal dolgozunk, és minden rendelésre érvényes a 100%-os garanciánk.",

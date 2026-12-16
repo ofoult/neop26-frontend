@@ -6,14 +6,16 @@ import { Suspense } from 'react';
 import { CountryFlag } from '@/components/Flag';
 import { Icon } from '@/components/Icon';
 import { Skeleton } from '@/components/Skeleton';
+import { EventAbout } from '@/components/EventAbout';
 import { TicketsAndSeatingPlan } from '@/components/TicketsAndSeatingPlan';
-import { fetchEvent, fetchEventListings, fetchEventSeatingPlan, fetchSeatingPlanSvgMarkup } from '@/lib/api';
+import { fetchEvent, fetchEventListings, fetchEventSeatingPlan, fetchPerformerEvents, fetchSeatingPlanSvgMarkup, fetchSubtypes } from '@/lib/api';
 import { categoryById } from '@/lib/categories';
 import { countryCodeFor } from '@/lib/countryCodes';
 import { fmtDateLong, fmtTime } from '@/lib/format';
 import { breadcrumbJsonLd, eventJsonLd, jsonLdScript } from '@/lib/jsonld';
 import { hreflangAlternates, localePath, ogAlternateLocales, ogLocale } from '@/lib/hreflang';
-import { eventHref, parseIdFromSlugParam, performerHref } from '@/lib/slug';
+import { eventHref, parseIdFromSlugParam, performerHref, slugify } from '@/lib/slug';
+import { findSubcategory, toSubcategories } from '@/lib/subcategories';
 import { SITE_URL } from '@/lib/site';
 import type { NeopEvent } from '@/lib/types';
 
@@ -98,6 +100,13 @@ export default async function EventPage({ params }: { params: { locale: string; 
     { name: ev.title },
   ]);
 
+  // Genre link: the genre's subcategory page when it resolves to one (same
+  // slug rules as /browse/[slug]), else the category page. A failed subtypes
+  // fetch just falls back to the category.
+  const subs = await fetchSubtypes().then(toSubcategories).catch(() => []);
+  const subcat = findSubcategory(subs, slugify(ev.genre));
+  const genreHref = `/browse/${subcat && subcat.categoryId === ev.category ? subcat.slug : ev.category}`;
+
   return (
     <div>
       <script
@@ -108,6 +117,20 @@ export default async function EventPage({ params }: { params: { locale: string; 
       {/* hero */}
       <div style={{ position: 'relative', marginTop: '-88px' }}>
         <div style={{ position: 'relative', maxWidth: 'var(--maxw)', margin: '0 auto', padding: '104px 28px 4px' }}>
+          {/* One discreet breadcrumb line: category > genre > artist. Gives the
+              page internal links (and Google a visible trail matching the
+              BreadcrumbList JSON-LD) without taking room from booking. */}
+          <nav className="event-crumb" aria-label="Breadcrumb">
+            {cat && <Link href={`/browse/${cat.id}`}>{tCat(cat.id)}</Link>}
+            {cat && <span aria-hidden="true">›</span>}
+            <Link href={genreHref}>{ev.genre}</Link>
+            {ev.performerId && (
+              <>
+                <span aria-hidden="true">›</span>
+                <Link href={performerHref(ev.performerId, ev.artist)}>{ev.artist}</Link>
+              </>
+            )}
+          </nav>
           <h1 className="serif" style={{ fontSize: 'clamp(26px,3.6vw,44px)', margin: 0, lineHeight: 1.05, letterSpacing: '-0.01em' }}>
             {ev.performerId ? (
               <Link href={performerHref(ev.performerId, ev.artist)} className="focus-ring event-title-link">
@@ -151,7 +174,7 @@ export default async function EventPage({ params }: { params: { locale: string; 
       <div style={{ maxWidth: 'var(--maxw)', margin: '0 auto', padding: '4px 28px 0' }}>
         {/* tickets (left) + seating plan (right) */}
         <Suspense fallback={<TicketsAndSeatingPlanSkeleton />}>
-          <TicketsAndSeatingPlanData ev={ev} eventId={ev.id} canonicalUrl={canonicalUrl} locale={params.locale} />
+          <TicketsAndSeatingPlanData ev={ev} eventId={ev.id} canonicalUrl={canonicalUrl} locale={params.locale} genreHref={genreHref} />
         </Suspense>
       </div>
     </div>
@@ -171,15 +194,19 @@ async function TicketsAndSeatingPlanData({
   eventId,
   canonicalUrl,
   locale,
+  genreHref,
 }: {
   ev: NeopEvent;
   eventId: string;
   canonicalUrl: string;
   locale: string;
+  genreHref: string;
 }) {
-  const [categories, seatingPlan] = await Promise.all([
+  const [categories, seatingPlan, performer] = await Promise.all([
     fetchEventListings(eventId, revalidate),
     fetchEventSeatingPlan(eventId),
+    // Only feeds the collapsed "about" block, so a failure must never break the page.
+    ev.performerId ? fetchPerformerEvents(ev.performerId).catch(() => null) : Promise.resolve(null),
   ]);
   const svgMarkup = seatingPlan ? await fetchSeatingPlanSvgMarkup(seatingPlan.svgUrl) : null;
   return (
@@ -189,7 +216,9 @@ async function TicketsAndSeatingPlanData({
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: jsonLdScript(eventJsonLd(ev, canonicalUrl, locale, categories)) }}
       />
-      <TicketsAndSeatingPlan ev={ev} categories={categories} seatingPlan={seatingPlan} svgMarkup={svgMarkup} />
+      <TicketsAndSeatingPlan ev={ev} categories={categories} seatingPlan={seatingPlan} svgMarkup={svgMarkup}>
+        <EventAbout ev={ev} performer={performer} genreHref={genreHref} locale={locale} />
+      </TicketsAndSeatingPlan>
     </>
   );
 }

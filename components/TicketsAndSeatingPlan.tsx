@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { fetchListingsInCurrency } from '@/app/actions';
 import {
   journeyContext,
@@ -149,11 +149,14 @@ export function TicketsAndSeatingPlan({
   categories: ssrCategories,
   seatingPlan,
   svgMarkup,
+  children,
 }: {
   ev: NeopEvent;
   categories?: ApiListingCategory[];
   seatingPlan: ApiEventSeatingPlan | null;
   svgMarkup: string | null;
+  /** Server-rendered content placed after the ticket list (see EventAbout). */
+  children?: ReactNode;
 }) {
   const { categories, loading: pricesLoading } = useCategoriesInCurrency(ev.id, ssrCategories);
   // Row -> seatmap: hovering a price row highlights every seat in that category.
@@ -231,6 +234,7 @@ export function TicketsAndSeatingPlan({
           }}
           onCheckout={(c) => trackGigsbergRedirect({ ev, ...c, secondsOnPage: funnel.checkedOut() })}
         />
+        {children}
       </div>
 
       {hasSeatingPlan && (

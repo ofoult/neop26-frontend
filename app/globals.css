@@ -1154,3 +1154,103 @@ img {
     border-bottom: 0;
   }
 }
+
+/* Event page: discreet breadcrumb line above the title (see event/[slug]/page.tsx). */
+.event-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+.event-crumb a {
+  color: var(--dim);
+}
+.event-crumb a:hover,
+.event-crumb a:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* Event page: collapsed "about this event" block after the ticket list (EventAbout.tsx). */
+.event-about {
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 4px;
+}
+.event-about summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--dim);
+}
+.event-about summary::-webkit-details-marker {
+  display: none;
+}
+.event-about summary::after {
+  content: '⌄';
+  font-size: 18px;
+  transition: transform 0.2s;
+}
+.event-about[open] summary::after {
+  transform: rotate(180deg);
+}
+.event-about-body {
+  font-size: 14px;
+  color: var(--dim);
+  padding-bottom: 8px;
+}
+.event-about-body p {
+  margin: 4px 0 12px;
+  line-height: 1.5;
+}
+.event-about-body h2 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 16px 0 6px;
+}
+.event-about-body ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.event-about-body li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  font-size: 13.5px;
+}
+.event-about-body li span {
+  color: var(--faint);
+  white-space: nowrap;
+}
+.event-about-body a:hover,
+.event-about-body a:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+}
+.event-about-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.event-about-links a {
+  font-size: 12.5px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 11px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .event-about summary::after {
+    transition: none;
+  }
+}
