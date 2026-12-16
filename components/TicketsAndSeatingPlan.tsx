@@ -220,6 +220,9 @@ export function TicketsAndSeatingPlan({
         aria-busy={pricesLoading}
         style={{ opacity: pricesLoading ? 0.6 : 1, transition: 'opacity .2s' }}
       >
+        {/* Own wrapper so TicketPicker's sticky card is bounded by its own
+            height and can't slide over the "about" block rendered after it. */}
+        <div>
         <TicketPicker
           ev={ev}
           categories={categories}
@@ -234,6 +237,7 @@ export function TicketsAndSeatingPlan({
           }}
           onCheckout={(c) => trackGigsbergRedirect({ ev, ...c, secondsOnPage: funnel.checkedOut() })}
         />
+        </div>
         {children}
       </div>
 
