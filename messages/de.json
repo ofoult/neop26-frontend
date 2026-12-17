@@ -107,6 +107,18 @@
     "reachedEnd": "Du hast das Ende erreicht.",
     "inWhere": "in {where}"
   },
+  "BrowseMeta": {
+    "musicTitle": "Konzerte und Musikevents - Tickets weltweit",
+    "musicDescription": "Konzerttickets und Musikevents weltweit: Rock, Pop, Jazz und mehr. Geprüfte Verkäufer, garantierte Plätze.",
+    "sportsTitle": "Tickets für Sportevents - Fußball, Basketball, Tennis und mehr",
+    "sportsDescription": "Tickets für Fußball, Basketball, Tennis und andere Sportevents. Offizielle Wiederverkäufer, sichere Buchung.",
+    "festivalsTitle": "Tickets und Pässe für Musikfestivals - Große Festivals weltweit",
+    "festivalsDescription": "Tickets und Pässe für Musikfestivals weltweit. Große Festivals, geprüfte Verkäufer, jeder Platz garantiert.",
+    "comedyTitle": "Tickets für Comedy-Shows - Stand-up und Live-Comedy",
+    "comedyDescription": "Tickets für Comedy-Shows: Stand-up und Live-Comedy. Geprüfte Verkäufer, sichere Buchung.",
+    "artsTitle": "Theatertickets und Kulturevents - Musicals und Theaterstücke",
+    "artsDescription": "Theatertickets und Kulturevents: Musicals, Theaterstücke und Aufführungen."
+  },
   "DateLabels": {
     "today": "Heute",
     "tomorrow": "Morgen",

@@ -107,6 +107,18 @@
     "reachedEnd": "Du har nått slutet.",
     "inWhere": "i {where}"
   },
+  "BrowseMeta": {
+    "musicTitle": "Konserter och musikevenemang - Biljetter över hela världen",
+    "musicDescription": "Biljetter till konserter och musikevenemang över hela världen: rock, pop, jazz och mer. Verifierade säljare, garanterade platser.",
+    "sportsTitle": "Biljetter till sportevenemang - Fotboll, basket, tennis och mer",
+    "sportsDescription": "Biljetter till fotboll, basket, tennis och andra sportevenemang. Officiella återförsäljare, säker bokning.",
+    "festivalsTitle": "Biljetter och pass till musikfestivaler - Stora festivaler i världen",
+    "festivalsDescription": "Biljetter och pass till musikfestivaler över hela världen. Stora festivaler, verifierade säljare, varje plats garanterad.",
+    "comedyTitle": "Biljetter till komedishower - Stand-up och livekomedi",
+    "comedyDescription": "Biljetter till komedishower: stand-up och livekomedi. Verifierade säljare, säker bokning.",
+    "artsTitle": "Teaterbiljetter och kultur - Musikaler och pjäser",
+    "artsDescription": "Teaterbiljetter och kulturevenemang: musikaler, pjäser och föreställningar."
+  },
   "DateLabels": {
     "today": "Idag",
     "tomorrow": "Imorgon",

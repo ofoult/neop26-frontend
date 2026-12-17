@@ -107,6 +107,18 @@
     "reachedEnd": "Hai raggiunto la fine.",
     "inWhere": "a {where}"
   },
+  "BrowseMeta": {
+    "musicTitle": "Concerti ed eventi musicali - Biglietti in tutto il mondo",
+    "musicDescription": "Biglietti per concerti ed eventi musicali in tutto il mondo: rock, pop, jazz e altro. Venditori verificati, posti garantiti.",
+    "sportsTitle": "Biglietti per eventi sportivi - Calcio, basket, tennis e altro",
+    "sportsDescription": "Biglietti per calcio, basket, tennis e altri eventi sportivi. Rivenditori ufficiali, prenotazione sicura.",
+    "festivalsTitle": "Biglietti e pass per festival musicali - I grandi festival del mondo",
+    "festivalsDescription": "Biglietti e pass per festival musicali in tutto il mondo. Grandi festival, venditori verificati, ogni posto garantito.",
+    "comedyTitle": "Biglietti per spettacoli comici - Stand-up e comicità dal vivo",
+    "comedyDescription": "Biglietti per spettacoli comici: stand-up e comicità dal vivo. Venditori verificati, prenotazione sicura.",
+    "artsTitle": "Biglietti per teatro e spettacoli - Musical e opere teatrali",
+    "artsDescription": "Biglietti per teatro ed eventi artistici: musical, opere teatrali e spettacoli."
+  },
   "DateLabels": {
     "today": "Oggi",
     "tomorrow": "Domani",
