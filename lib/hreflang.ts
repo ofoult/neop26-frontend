@@ -19,10 +19,14 @@ export function ogAlternateLocales(locale: string): string[] {
 
 /**
  * Prefixes `path` (e.g. "/event/foo-123") with `locale`, mirroring the app's
- * `localePrefix: 'as-needed'` routing — the default locale stays unprefixed.
+ * `localePrefix: 'as-needed'` routing — the default locale stays unprefixed,
+ * and "/" becomes the bare locale prefix (e.g. "/fr").
  */
 export function localePath(path: string, locale: string): string {
-  return locale === routing.defaultLocale ? path : `/${locale}${path}`;
+  if (locale === routing.defaultLocale) return path;
+  // The locale home is `/fr`, not `/fr/`: the trailing-slash form 308s to it,
+  // so using it in canonicals, hreflang and the sitemap pointed Google at a redirect.
+  return path === '/' ? `/${locale}` : `/${locale}${path}`;
 }
 
 /**
