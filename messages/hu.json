@@ -259,7 +259,9 @@
     "aboutTitle": "Az eseményről",
     "otherDates": "{artist} további időpontjai",
     "allArtistDates": "{artist} összes időpontja",
-    "moreGenre": "További {genre} események"
+    "moreGenre": "További {genre} események",
+    "endedTitle": "Ez az esemény már véget ért",
+    "endedBody": "Erre az időpontra már nem lehet jegyet venni."
   },
   "StaticPages": {
     "aboutBody": "A neop egy piactér a világ legjobb élő eseményeire szóló jegyekhez — koncertek, fesztiválok, sport és színház. Kizárólag ellenőrzött eladókkal dolgozunk, és minden rendelésre érvényes a 100%-os garanciánk.",

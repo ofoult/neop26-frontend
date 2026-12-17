@@ -259,7 +259,9 @@
     "aboutTitle": "Sobre o evento",
     "otherDates": "Outras datas de {artist}",
     "allArtistDates": "Todas as datas de {artist}",
-    "moreGenre": "Mais eventos de {genre}"
+    "moreGenre": "Mais eventos de {genre}",
+    "endedTitle": "Este evento já terminou",
+    "endedBody": "Os bilhetes para esta data já não estão à venda."
   },
   "StaticPages": {
     "aboutBody": "A neop é um marketplace de bilhetes para os melhores eventos ao vivo do mundo — concertos, festivais, desporto e teatro. Trabalhamos apenas com vendedores verificados, e todos os pedidos estão cobertos pela nossa garantia de 100%.",

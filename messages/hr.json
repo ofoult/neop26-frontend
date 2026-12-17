@@ -259,7 +259,9 @@
     "aboutTitle": "O događaju",
     "otherDates": "Ostali datumi: {artist}",
     "allArtistDates": "Svi datumi: {artist}",
-    "moreGenre": "Više događaja: {genre}"
+    "moreGenre": "Više događaja: {genre}",
+    "endedTitle": "Ovaj događaj je završio",
+    "endedBody": "Ulaznice za ovaj termin više nisu u prodaji."
   },
   "StaticPages": {
     "aboutBody": "neop je tržnica za ulaznice za najbolje uživo događaje na svijetu — koncerte, festivale, sport i kazalište. Surađujemo isključivo s provjerenim prodavačima, a svaka narudžba pokrivena je našom 100%-tnom garancijom.",

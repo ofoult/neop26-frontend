@@ -11,7 +11,7 @@ import { TicketsAndSeatingPlan } from '@/components/TicketsAndSeatingPlan';
 import { fetchEvent, fetchEventListings, fetchEventSeatingPlan, fetchPerformerEvents, fetchSeatingPlanSvgMarkup, fetchSubtypes } from '@/lib/api';
 import { categoryById } from '@/lib/categories';
 import { countryCodeFor } from '@/lib/countryCodes';
-import { fmtDateLong, fmtTime } from '@/lib/format';
+import { fmtDateLong, fmtTime, isPastEvent } from '@/lib/format';
 import { breadcrumbJsonLd, eventJsonLd, jsonLdScript } from '@/lib/jsonld';
 import { hreflangAlternates, localePath, ogAlternateLocales, ogLocale } from '@/lib/hreflang';
 import { eventHref, parseIdFromSlugParam, performerHref, slugify } from '@/lib/slug';
@@ -62,6 +62,9 @@ export async function generateMetadata({ params }: { params: { locale: string; s
     title,
     description,
     alternates: { canonical, languages: hreflangAlternates(path) },
+    // A past event's page stays reachable (old links, the performer's other
+    // dates) but no longer belongs in Google's index: nothing is on sale.
+    ...(isPastEvent(ev.date) ? { robots: { index: false, follow: true } } : {}),
     // openGraph/twitter titles aren't run through the root layout's title
     // template, so they need the "| neop" suffix spelled out explicitly.
     openGraph: {
@@ -172,10 +175,17 @@ export default async function EventPage({ params }: { params: { locale: string; 
 
       {/* body */}
       <div style={{ maxWidth: 'var(--maxw)', margin: '0 auto', padding: '4px 28px 0' }}>
-        {/* tickets (left) + seating plan (right) */}
-        <Suspense fallback={<TicketsAndSeatingPlanSkeleton />}>
-          <TicketsAndSeatingPlanData ev={ev} eventId={ev.id} canonicalUrl={canonicalUrl} locale={params.locale} genreHref={genreHref} />
-        </Suspense>
+        {isPastEvent(ev.date) ? (
+          // Past event: no ticket picker, no Event/Offer JSON-LD (it would
+          // advertise an in-stock offer for a show that already happened), just
+          // a clear "ended" notice and the about block's links to other dates.
+          <PastEventNotice ev={ev} locale={params.locale} genreHref={genreHref} />
+        ) : (
+          /* tickets (left) + seating plan (right) */
+          <Suspense fallback={<TicketsAndSeatingPlanSkeleton />}>
+            <TicketsAndSeatingPlanData ev={ev} eventId={ev.id} canonicalUrl={canonicalUrl} locale={params.locale} genreHref={genreHref} />
+          </Suspense>
+        )}
       </div>
     </div>
   );
@@ -220,6 +230,33 @@ async function TicketsAndSeatingPlanData({
         <EventAbout ev={ev} performer={performer} genreHref={genreHref} locale={locale} />
       </TicketsAndSeatingPlan>
     </>
+  );
+}
+
+/**
+ * Shown instead of the ticket picker once the event is over: says so plainly,
+ * links to the performer's page for their upcoming dates, and keeps the about
+ * block (blurb, bio, other dates) so the page still leads somewhere useful.
+ */
+async function PastEventNotice({ ev, locale, genreHref }: { ev: NeopEvent; locale: string; genreHref: string }) {
+  const t = await getTranslations({ locale, namespace: 'Event' });
+  const performer = ev.performerId ? await fetchPerformerEvents(ev.performerId).catch(() => null) : null;
+  const artistName = performer?.performer.name || ev.artist;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 18, padding: '18px 0 8px' }}>
+      <div style={{ borderRadius: 22, background: 'var(--bg-2)', border: '1px solid var(--border)', padding: 22 }}>
+        <h2 style={{ margin: 0, fontSize: 20 }}>{t('endedTitle')}</h2>
+        <p style={{ margin: '8px 0 0', color: 'var(--dim)' }}>{t('endedBody')}</p>
+        {ev.performerId && (
+          <p style={{ margin: '12px 0 0' }}>
+            <Link href={performerHref(ev.performerId, artistName)} className="focus-ring">
+              {t('allArtistDates', { artist: artistName })}
+            </Link>
+          </p>
+        )}
+      </div>
+      <EventAbout ev={ev} performer={performer} genreHref={genreHref} locale={locale} />
+    </div>
   );
 }
 

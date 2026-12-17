@@ -259,7 +259,9 @@
     "aboutTitle": "Info sull'evento",
     "otherDates": "Altre date di {artist}",
     "allArtistDates": "Tutte le date di {artist}",
-    "moreGenre": "Altri eventi {genre}"
+    "moreGenre": "Altri eventi {genre}",
+    "endedTitle": "Questo evento è terminato",
+    "endedBody": "I biglietti per questa data non sono più in vendita."
   },
   "StaticPages": {
     "aboutBody": "neop è un marketplace per biglietti ai migliori eventi live del mondo — concerti, festival, sport e teatro. Lavoriamo solo con venditori verificati e ogni ordine è coperto dalla nostra garanzia al 100%.",
