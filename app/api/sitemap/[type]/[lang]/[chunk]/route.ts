@@ -60,7 +60,19 @@ function isResourceType(value: string): value is SitemapResourceType {
   return (SITEMAP_RESOURCE_TYPES as string[]).includes(value);
 }
 
-async function performerEntries(offset: number, lang: string, lastmod: string): Promise<SitemapUrlEntry[]> {
+// Gigsberg's feed carries a few internal test listings (e.g. "Zuzu - only for
+// test", Rome). They are not real events, so keep them out of the sitemap.
+// Matched narrowly on purpose: a bare "test" would also catch cricket Test matches.
+const TEST_LISTING = /only[\s-]*for[\s-]*test/i;
+
+function isTestListing(e: SitemapEventRow): boolean {
+  return [e.name, e.performer1, e.performer2].some((v) => v != null && TEST_LISTING.test(v));
+}
+
+// Performer and venue rows carry no modification date, so they get no
+// <lastmod>: stamping each with the sitemap's build time told Google that all
+// ~6k pages per language changed every day, which teaches it to ignore lastmod.
+async function performerEntries(offset: number, lang: string): Promise<SitemapUrlEntry[]> {
   try {
     const res = await fetch(`${API_BASE}/sitemap/performers?offset=${offset}&limit=${CHUNK_SIZE}`, {
       next: { revalidate: false, tags: [SITEMAP_TAG] },
@@ -69,7 +81,6 @@ async function performerEntries(offset: number, lang: string, lastmod: string): 
     const { items } = (await res.json()) as { items: SitemapPerformerRow[] };
     return items.map((p) => ({
       loc: `${SITE_URL}${localePath(performerHref(p.id, p.name), lang)}`,
-      lastmod,
       changefreq: 'daily',
       priority: 1,
     }));
@@ -78,7 +89,7 @@ async function performerEntries(offset: number, lang: string, lastmod: string): 
   }
 }
 
-async function venueEntries(offset: number, lang: string, lastmod: string): Promise<SitemapUrlEntry[]> {
+async function venueEntries(offset: number, lang: string): Promise<SitemapUrlEntry[]> {
   try {
     const res = await fetch(`${API_BASE}/sitemap/venues?offset=${offset}&limit=${CHUNK_SIZE}`, {
       next: { revalidate: false, tags: [SITEMAP_TAG] },
@@ -87,7 +98,6 @@ async function venueEntries(offset: number, lang: string, lastmod: string): Prom
     const { items } = (await res.json()) as { items: SitemapVenueRow[] };
     return items.map((v) => ({
       loc: `${SITE_URL}${localePath(venueHref(v.id, v.name), lang)}`,
-      lastmod,
       changefreq: 'daily',
       priority: 1,
     }));
@@ -103,7 +113,7 @@ async function eventEntries(offset: number, lang: string, buildLastmod: string):
     });
     if (!res.ok) return [];
     const { items } = (await res.json()) as { items: SitemapEventRow[] };
-    return items.map((e) => {
+    return items.filter((e) => !isTestListing(e)).map((e) => {
       const artist = e.performer1 || e.name || 'event';
       const title = e.name || artist;
       const path = eventHref({ id: e.id, title, artist, city: e.city || '' });
@@ -130,9 +140,9 @@ export async function GET(_request: Request, { params }: { params: Params }) {
   const lastmod = new Date().toISOString();
   const entries =
     type === 'performer'
-      ? await performerEntries(offset, lang, lastmod)
+      ? await performerEntries(offset, lang)
       : type === 'venue'
-        ? await venueEntries(offset, lang, lastmod)
+        ? await venueEntries(offset, lang)
         : await eventEntries(offset, lang, lastmod);
 
   return xmlResponse(renderUrlset(entries));
