@@ -107,6 +107,18 @@
     "reachedEnd": "Došli ste do kraja.",
     "inWhere": "u {where}"
   },
+  "BrowseMeta": {
+    "musicTitle": "Koncerti i glazbeni događaji - ulaznice diljem svijeta",
+    "musicDescription": "Ulaznice za koncerte i glazbene događaje diljem svijeta: rock, pop, jazz i više. Provjereni prodavači, zajamčena mjesta.",
+    "sportsTitle": "Ulaznice za sportske događaje - nogomet, košarka, tenis i više",
+    "sportsDescription": "Ulaznice za nogomet, košarku, tenis i druge sportske događaje. Službeni preprodavači, sigurna rezervacija.",
+    "festivalsTitle": "Ulaznice i propusnice za glazbene festivale - veliki festivali",
+    "festivalsDescription": "Ulaznice i propusnice za glazbene festivale diljem svijeta. Veliki festivali, provjereni prodavači, svako mjesto zajamčeno.",
+    "comedyTitle": "Ulaznice za komičarske nastupe - stand-up i komedija uživo",
+    "comedyDescription": "Ulaznice za komičarske nastupe: stand-up i komedija uživo. Provjereni prodavači, sigurna rezervacija.",
+    "artsTitle": "Ulaznice za kazalište i kulturu - mjuzikli i predstave",
+    "artsDescription": "Ulaznice za kazalište i kulturne događaje: mjuzikli, predstave i izvedbe."
+  },
   "DateLabels": {
     "today": "Danas",
     "tomorrow": "Sutra",
@@ -259,7 +271,9 @@
     "aboutTitle": "O događaju",
     "otherDates": "Ostali datumi: {artist}",
     "allArtistDates": "Svi datumi: {artist}",
-    "moreGenre": "Više događaja: {genre}"
+    "moreGenre": "Više događaja: {genre}",
+    "endedTitle": "Ovaj događaj je završio",
+    "endedBody": "Ulaznice za ovaj termin više nisu u prodaji."
   },
   "StaticPages": {
     "aboutBody": "neop je tržnica za ulaznice za najbolje uživo događaje na svijetu — koncerte, festivale, sport i kazalište. Surađujemo isključivo s provjerenim prodavačima, a svaka narudžba pokrivena je našom 100%-tnom garancijom.",

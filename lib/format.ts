@@ -28,6 +28,17 @@ export function fmtDate(s: string, locale: string = 'en'): string {
   return `${weekdayShort(d, locale)} ${d.getDate()} ${monthShort(d, locale)}`;
 }
 
+/**
+ * True once an event is clearly over. `date` is the event's naive local start
+ * time (no zone), so a full day of margin keeps an evening show in any time
+ * zone from flipping to "ended" while it is still on.
+ */
+export function isPastEvent(date: string, now: number = Date.now()): boolean {
+  const start = parseDate(date).getTime();
+  if (Number.isNaN(start)) return false;
+  return start + 24 * 60 * 60 * 1000 < now;
+}
+
 export function fmtDateLong(s: string, locale: string = 'en'): string {
   const d = parseDate(s);
   return `${weekdayShort(d, locale)}, ${monthShort(d, locale)} ${d.getDate()}, ${d.getFullYear()}`;

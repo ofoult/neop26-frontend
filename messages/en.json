@@ -283,7 +283,9 @@
     "aboutTitle": "About this event",
     "otherDates": "Other dates for {artist}",
     "allArtistDates": "All {artist} dates",
-    "moreGenre": "More {genre} events"
+    "moreGenre": "More {genre} events",
+    "endedTitle": "This event has ended",
+    "endedBody": "Tickets are no longer on sale for this date."
   },
   "StaticPages": {
     "aboutBody": "neop is a marketplace for tickets to the world's best live events — concerts, festivals, sports, and theatre. We work only with verified sellers, and every order is covered by our 100% guarantee.",

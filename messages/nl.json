@@ -107,6 +107,18 @@
     "reachedEnd": "Je hebt het einde bereikt.",
     "inWhere": "in {where}"
   },
+  "BrowseMeta": {
+    "musicTitle": "Concerten en muziekevenementen - Tickets wereldwijd",
+    "musicDescription": "Tickets voor concerten en muziekevenementen wereldwijd: rock, pop, jazz en meer. Geverifieerde verkopers, gegarandeerde plaatsen.",
+    "sportsTitle": "Tickets voor sportevenementen - Voetbal, basketbal, tennis en meer",
+    "sportsDescription": "Tickets voor voetbal, basketbal, tennis en andere sportevenementen. Officiële wederverkopers, veilig boeken.",
+    "festivalsTitle": "Tickets en passen voor muziekfestivals - Grote festivals wereldwijd",
+    "festivalsDescription": "Tickets en passen voor muziekfestivals wereldwijd. Grote festivals, geverifieerde verkopers, elke plaats gegarandeerd.",
+    "comedyTitle": "Tickets voor comedyshows - Stand-up en live comedy",
+    "comedyDescription": "Tickets voor comedyshows: stand-up en live comedy. Geverifieerde verkopers, veilig boeken.",
+    "artsTitle": "Theatertickets en cultuur - Musicals en toneelstukken",
+    "artsDescription": "Theatertickets en culturele evenementen: musicals, toneelstukken en voorstellingen."
+  },
   "DateLabels": {
     "today": "Vandaag",
     "tomorrow": "Morgen",
@@ -259,7 +271,9 @@
     "aboutTitle": "Over dit evenement",
     "otherDates": "Andere data van {artist}",
     "allArtistDates": "Alle data van {artist}",
-    "moreGenre": "Meer {genre}-evenementen"
+    "moreGenre": "Meer {genre}-evenementen",
+    "endedTitle": "Dit evenement is afgelopen",
+    "endedBody": "Tickets voor deze datum zijn niet meer te koop."
   },
   "StaticPages": {
     "aboutBody": "neop is een marktplaats voor tickets voor de beste live-evenementen ter wereld — concerten, festivals, sport en theater. We werken uitsluitend met geverifieerde verkopers en elke bestelling valt onder onze 100% garantie.",

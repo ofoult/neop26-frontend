@@ -107,6 +107,18 @@
     "reachedEnd": "Dotarłeś do końca.",
     "inWhere": "w {where}"
   },
+  "BrowseMeta": {
+    "musicTitle": "Koncerty i wydarzenia muzyczne - bilety na całym świecie",
+    "musicDescription": "Bilety na koncerty i wydarzenia muzyczne na całym świecie: rock, pop, jazz i więcej. Zweryfikowani sprzedawcy, gwarantowane miejsca.",
+    "sportsTitle": "Bilety na wydarzenia sportowe - piłka nożna, koszykówka, tenis",
+    "sportsDescription": "Bilety na piłkę nożną, koszykówkę, tenis i inne wydarzenia sportowe. Oficjalni sprzedawcy, bezpieczna rezerwacja.",
+    "festivalsTitle": "Bilety i karnety na festiwale muzyczne - największe festiwale",
+    "festivalsDescription": "Bilety i karnety na festiwale muzyczne na całym świecie. Duże festiwale, zweryfikowani sprzedawcy, każde miejsce gwarantowane.",
+    "comedyTitle": "Bilety na występy komediowe - stand-up i komedia na żywo",
+    "comedyDescription": "Bilety na występy komediowe: stand-up i komedia na żywo. Zweryfikowani sprzedawcy, bezpieczna rezerwacja.",
+    "artsTitle": "Bilety do teatru i na wydarzenia kulturalne - musicale i spektakle",
+    "artsDescription": "Bilety do teatru i na wydarzenia kulturalne: musicale, spektakle i przedstawienia."
+  },
   "DateLabels": {
     "today": "Dziś",
     "tomorrow": "Jutro",
@@ -259,7 +271,9 @@
     "aboutTitle": "O wydarzeniu",
     "otherDates": "Inne terminy: {artist}",
     "allArtistDates": "Wszystkie terminy: {artist}",
-    "moreGenre": "Więcej wydarzeń: {genre}"
+    "moreGenre": "Więcej wydarzeń: {genre}",
+    "endedTitle": "To wydarzenie już się odbyło",
+    "endedBody": "Bilety na ten termin nie są już w sprzedaży."
   },
   "StaticPages": {
     "aboutBody": "neop to platforma z biletami na najlepsze wydarzenia na żywo na świecie — koncerty, festiwale, sport i teatr. Współpracujemy wyłącznie ze zweryfikowanymi sprzedawcami, a każde zamówienie objęte jest naszą gwarancją 100%.",

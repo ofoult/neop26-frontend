@@ -107,6 +107,18 @@
     "reachedEnd": "Elérted a végét.",
     "inWhere": "itt: {where}"
   },
+  "BrowseMeta": {
+    "musicTitle": "Koncertek és zenei események - jegyek világszerte",
+    "musicDescription": "Koncertjegyek és zenei események világszerte: rock, pop, jazz és még sok más. Ellenőrzött eladók, garantált helyek.",
+    "sportsTitle": "Jegyek sporteseményekre - foci, kosárlabda, tenisz és más",
+    "sportsDescription": "Jegyek focira, kosárlabdára, teniszre és más sporteseményekre. Hivatalos viszonteladók, biztonságos foglalás.",
+    "festivalsTitle": "Jegyek és bérletek zenei fesztiválokra - a világ nagy fesztiváljai",
+    "festivalsDescription": "Jegyek és bérletek zenei fesztiválokra világszerte. Nagy fesztiválok, ellenőrzött eladók, minden hely garantált.",
+    "comedyTitle": "Jegyek comedy estekre - stand-up és élő comedy",
+    "comedyDescription": "Jegyek comedy estekre: stand-up és élő comedy. Ellenőrzött eladók, biztonságos foglalás.",
+    "artsTitle": "Színházjegyek és kulturális események - musicalek és darabok",
+    "artsDescription": "Színházjegyek és kulturális események: musicalek, színdarabok és előadások."
+  },
   "DateLabels": {
     "today": "Ma",
     "tomorrow": "Holnap",
@@ -259,7 +271,9 @@
     "aboutTitle": "Az eseményről",
     "otherDates": "{artist} további időpontjai",
     "allArtistDates": "{artist} összes időpontja",
-    "moreGenre": "További {genre} események"
+    "moreGenre": "További {genre} események",
+    "endedTitle": "Ez az esemény már véget ért",
+    "endedBody": "Erre az időpontra már nem lehet jegyet venni."
   },
   "StaticPages": {
     "aboutBody": "A neop egy piactér a világ legjobb élő eseményeire szóló jegyekhez — koncertek, fesztiválok, sport és színház. Kizárólag ellenőrzött eladókkal dolgozunk, és minden rendelésre érvényes a 100%-os garanciánk.",
