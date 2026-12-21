@@ -9,18 +9,25 @@ import { CATEGORIES } from '@/lib/categories';
 import { localePath } from '@/lib/hreflang';
 import { routing } from '@/i18n/routing';
 import { SITE_URL } from '@/lib/site';
-import { SITEMAP_TAG } from '@/lib/sitemap';
+import { onSitemapBackendError, SITEMAP_FETCH_INIT } from '@/lib/sitemap';
 import { renderUrlset, xmlResponse, type SitemapUrlEntry } from '@/lib/sitemapXml';
 import { toSubcategories, type Subcategory } from '@/lib/subcategories';
 import type { ApiSubtype } from '@/lib/types';
 
+// Rebuilt at most hourly, like the per-type chunks (see lib/sitemap.ts's
+// SITEMAP_REVALIDATE_SECONDS); otherwise new subcategories only appeared here
+// after a deploy.
+export const revalidate = 3600;
+
 async function getSubcategories(): Promise<Subcategory[]> {
   try {
-    const res = await fetch(`${API_BASE}/subtypes`, { next: { revalidate: false, tags: [SITEMAP_TAG] } });
-    if (!res.ok) return [];
+    const res = await fetch(`${API_BASE}/subtypes`, SITEMAP_FETCH_INIT);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const { items } = (await res.json()) as { items: ApiSubtype[] };
     return toSubcategories(items);
-  } catch {
+  } catch (err) {
+    // Keeps the previous file at runtime; [] (fixed pages only) during build.
+    onSitemapBackendError('/subtypes', err);
     return [];
   }
 }

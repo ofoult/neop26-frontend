@@ -13,8 +13,9 @@ import {
   allSitemapChunks,
   CHUNK_SIZE,
   getSitemapCounts,
+  onSitemapBackendError,
+  SITEMAP_FETCH_INIT,
   SITEMAP_RESOURCE_TYPES,
-  SITEMAP_TAG,
   type SitemapResourceType,
 } from '@/lib/sitemap';
 import { renderUrlset, xmlResponse, type SitemapUrlEntry } from '@/lib/sitemapXml';
@@ -24,6 +25,15 @@ import { renderUrlset, xmlResponse, type SitemapUrlEntry } from '@/lib/sitemapXm
 // rendering on demand — keeps every visitor and crawler request served from
 // the static cache, never dependent on the backend being awake.
 export const dynamicParams = false;
+
+// Rebuilt at most hourly (lib/sitemap.ts's SITEMAP_REVALIDATE_SECONDS; Next
+// needs the literal here). Without it, each file kept its build-time content
+// until the next deploy, whatever POST /api/revalidate-sitemap did.
+export const revalidate = 3600;
+
+// One spare chunk per type beyond today's count, so growth past a chunk
+// boundary between deploys doesn't 404 the new file that the index lists.
+const SPARE_CHUNKS = 1;
 
 interface Params {
   type: string;
@@ -53,7 +63,7 @@ interface SitemapVenueRow {
 
 export async function generateStaticParams(): Promise<Params[]> {
   const counts = await getSitemapCounts();
-  return allSitemapChunks(counts).map((c) => ({ type: c.type, lang: c.lang, chunk: String(c.chunkOneBased) }));
+  return allSitemapChunks(counts, SPARE_CHUNKS).map((c) => ({ type: c.type, lang: c.lang, chunk: String(c.chunkOneBased) }));
 }
 
 function isResourceType(value: string): value is SitemapResourceType {
@@ -69,64 +79,59 @@ function isTestListing(e: SitemapEventRow): boolean {
   return [e.name, e.performer1, e.performer2].some((v) => v != null && TEST_LISTING.test(v));
 }
 
+/**
+ * One page of rows from a backend /sitemap/* list. On failure (unreachable,
+ * non-2xx, unreadable body) onSitemapBackendError throws at runtime, so Next
+ * keeps the previous copy of this file; during `next build` it yields [].
+ */
+async function fetchSitemapItems<T>(resource: 'performers' | 'venues' | 'events', offset: number): Promise<T[]> {
+  const path = `/sitemap/${resource}?offset=${offset}&limit=${CHUNK_SIZE}`;
+  try {
+    const res = await fetch(`${API_BASE}${path}`, SITEMAP_FETCH_INIT);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { items } = (await res.json()) as { items: T[] };
+    if (!Array.isArray(items)) throw new Error('no items array');
+    return items;
+  } catch (err) {
+    onSitemapBackendError(path, err);
+    return [];
+  }
+}
+
 // Performer and venue rows carry no modification date, so they get no
 // <lastmod>: stamping each with the sitemap's build time told Google that all
 // ~6k pages per language changed every day, which teaches it to ignore lastmod.
 async function performerEntries(offset: number, lang: string): Promise<SitemapUrlEntry[]> {
-  try {
-    const res = await fetch(`${API_BASE}/sitemap/performers?offset=${offset}&limit=${CHUNK_SIZE}`, {
-      next: { revalidate: false, tags: [SITEMAP_TAG] },
-    });
-    if (!res.ok) return [];
-    const { items } = (await res.json()) as { items: SitemapPerformerRow[] };
-    return items.map((p) => ({
-      loc: `${SITE_URL}${localePath(performerHref(p.id, p.name), lang)}`,
-      changefreq: 'daily',
-      priority: 1,
-    }));
-  } catch {
-    return [];
-  }
+  const items = await fetchSitemapItems<SitemapPerformerRow>('performers', offset);
+  return items.map((p) => ({
+    loc: `${SITE_URL}${localePath(performerHref(p.id, p.name), lang)}`,
+    changefreq: 'daily',
+    priority: 1,
+  }));
 }
 
 async function venueEntries(offset: number, lang: string): Promise<SitemapUrlEntry[]> {
-  try {
-    const res = await fetch(`${API_BASE}/sitemap/venues?offset=${offset}&limit=${CHUNK_SIZE}`, {
-      next: { revalidate: false, tags: [SITEMAP_TAG] },
-    });
-    if (!res.ok) return [];
-    const { items } = (await res.json()) as { items: SitemapVenueRow[] };
-    return items.map((v) => ({
-      loc: `${SITE_URL}${localePath(venueHref(v.id, v.name), lang)}`,
-      changefreq: 'daily',
-      priority: 1,
-    }));
-  } catch {
-    return [];
-  }
+  const items = await fetchSitemapItems<SitemapVenueRow>('venues', offset);
+  return items.map((v) => ({
+    loc: `${SITE_URL}${localePath(venueHref(v.id, v.name), lang)}`,
+    changefreq: 'daily',
+    priority: 1,
+  }));
 }
 
 async function eventEntries(offset: number, lang: string, buildLastmod: string): Promise<SitemapUrlEntry[]> {
-  try {
-    const res = await fetch(`${API_BASE}/sitemap/events?offset=${offset}&limit=${CHUNK_SIZE}`, {
-      next: { revalidate: false, tags: [SITEMAP_TAG] },
-    });
-    if (!res.ok) return [];
-    const { items } = (await res.json()) as { items: SitemapEventRow[] };
-    return items.filter((e) => !isTestListing(e)).map((e) => {
-      const artist = e.performer1 || e.name || 'event';
-      const title = e.name || artist;
-      const path = eventHref({ id: e.id, title, artist, city: e.city || '' });
-      return {
-        loc: `${SITE_URL}${localePath(path, lang)}`,
-        lastmod: e.source_updated_at ? new Date(e.source_updated_at).toISOString() : buildLastmod,
-        changefreq: 'daily',
-        priority: 1,
-      };
-    });
-  } catch {
-    return [];
-  }
+  const items = await fetchSitemapItems<SitemapEventRow>('events', offset);
+  return items.filter((e) => !isTestListing(e)).map((e) => {
+    const artist = e.performer1 || e.name || 'event';
+    const title = e.name || artist;
+    const path = eventHref({ id: e.id, title, artist, city: e.city || '' });
+    return {
+      loc: `${SITE_URL}${localePath(path, lang)}`,
+      lastmod: e.source_updated_at ? new Date(e.source_updated_at).toISOString() : buildLastmod,
+      changefreq: 'daily',
+      priority: 1,
+    };
+  });
 }
 
 export async function GET(_request: Request, { params }: { params: Params }) {

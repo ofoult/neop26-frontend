@@ -13,6 +13,34 @@ import { routing } from '@/i18n/routing';
 
 export const SITEMAP_TAG = 'sitemap';
 
+// How often (seconds) the sitemap files and the backend data behind them may
+// be rebuilt. Route handlers that serve a sitemap file export
+// `revalidate = 3600` (Next needs a literal there, so it can't reference this
+// constant). Time-based, because Next 14 never applies revalidateTag() to a
+// cached route-handler response (only to fetch and page entries) — the files
+// stayed frozen at their build-time content until the next deploy. A file is
+// rebuilt in the background on the first request after it expires; the
+// backend fetches below use the same window, and Next refetches a stale one
+// in the foreground during that rebuild, so the new file holds fresh data.
+// POST /api/revalidate-sitemap still drops the cached fetches right away.
+export const SITEMAP_REVALIDATE_SECONDS = 3600;
+
+/** `fetch` options for every backend call behind a sitemap file. */
+export const SITEMAP_FETCH_INIT = { next: { revalidate: SITEMAP_REVALIDATE_SECONDS, tags: [SITEMAP_TAG] } };
+
+/**
+ * Called when a backend call behind a sitemap file fails. At runtime it
+ * throws: Next then keeps serving the previous copy of the file and retries
+ * shortly after, instead of caching (and handing Google) an empty sitemap.
+ * During `next build` it lets the caller degrade to an empty list instead, so
+ * a backend outage can't fail the image build; the empty file is replaced at
+ * its first hourly rebuild.
+ */
+export function onSitemapBackendError(what: string, cause?: unknown): void {
+  if (process.env.NEXT_PHASE === 'phase-production-build') return;
+  throw new Error(`Sitemap: backend call failed (${what})`, { cause });
+}
+
 export type SitemapResourceType = 'performer' | 'event' | 'venue';
 export const SITEMAP_RESOURCE_TYPES: SitemapResourceType[] = ['performer', 'event', 'venue'];
 
@@ -29,9 +57,11 @@ export function safeCount(n: unknown): number {
   return Number.isFinite(n) ? (n as number) : 0;
 }
 
+// Never throws: the sitemap index, the warm-up route and generateStaticParams
+// all need an answer, so an unreachable backend degrades to an empty catalogue.
 export async function getSitemapCounts(): Promise<SitemapCounts> {
   try {
-    const res = await fetch(`${API_BASE}/sitemap/counts`, { next: { revalidate: false, tags: [SITEMAP_TAG] } });
+    const res = await fetch(`${API_BASE}/sitemap/counts`, SITEMAP_FETCH_INIT);
     if (!res.ok) return { events: 0, performers: 0, venues: 0 };
     const raw = (await res.json()) as Partial<SitemapCounts>;
     return { events: safeCount(raw.events), performers: safeCount(raw.performers), venues: safeCount(raw.venues) };
@@ -74,11 +104,16 @@ export interface SitemapChunkRef {
   chunkOneBased: number;
 }
 
-/** Every (type, lang, chunk) tuple that needs its own sitemap file, given resource counts. */
-export function allSitemapChunks(counts: SitemapCounts): SitemapChunkRef[] {
+/**
+ * Every (type, lang, chunk) tuple that needs its own sitemap file, given resource counts.
+ * `spareChunks` adds that many extra (empty for now) chunk numbers per type: the chunk
+ * route pre-renders them at build time so a catalogue that grows past a chunk boundary
+ * between two deploys already has its next file (the index lists only the real ones).
+ */
+export function allSitemapChunks(counts: SitemapCounts, spareChunks = 0): SitemapChunkRef[] {
   const out: SitemapChunkRef[] = [];
   for (const type of SITEMAP_RESOURCE_TYPES) {
-    const chunks = chunkCount(countFor(counts, type));
+    const chunks = chunkCount(countFor(counts, type)) + spareChunks;
     for (const lang of routing.locales) {
       for (let chunkOneBased = 1; chunkOneBased <= chunks; chunkOneBased++) {
         out.push({ type, lang, chunkOneBased });

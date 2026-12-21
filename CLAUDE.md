@@ -28,9 +28,9 @@ Frontend for browsing/booking Gigsberg events (browse, event detail, checkout, c
 - `app/[locale]/not-found.tsx` — 404
 - `app/[locale]/layout.tsx` — root layout (fonts, `<html lang dir>`, `NextIntlClientProvider`)
 - `app/actions.ts` — shared server actions (stays at the true `app/` root — not a routed page)
-- `app/sitemap.ts` / `app/robots.ts` — static (cached indefinitely), regenerated on-demand via
-  `app/api/revalidate-sitemap/route.ts` rather than a runtime timer — see "Sitemap" below. Also
-  stay at the `app/` root: they emit unprefixed (English) URLs, unaffected by locale routing.
+- `app/robots.ts` and the sitemap routes under `app/api/sitemap/` — prerendered, the sitemap
+  files rebuilt at most hourly — see "Sitemap" below. They stay at the `app/` root: they emit
+  unprefixed (English) URLs, unaffected by locale routing.
 - `next.config.mjs` — remote image patterns for Gigsberg + Unsplash artwork; wrapped with
   `next-intl`'s plugin (see "Internationalization" below).
 
@@ -201,12 +201,23 @@ are tiny regardless of locale count, which is also why `lib/sitemap.ts`'s `CHUNK
 back up to 45,000 (just under the sitemap protocol's own 50,000 URL/file cap) instead of needing
 another hand-tuned shrink every time a locale is added.
 
-Every backend fetch in these routes uses `next: { revalidate: false, tags: ['sitemap'] }`, so
-they're built once and served from the cache with no runtime call to the backend — neither a
-visitor nor Googlebot can ever be affected by the backend being slow/asleep. They only regenerate
-when `POST /api/revalidate-sitemap` calls `revalidateTag('sitemap')`, which
-`backend/src/sync/run.ts` does automatically after each successful daily sync (see backend
-`CLAUDE.md`). To force a refresh manually: `curl -X POST https://neop.events/api/revalidate-sitemap -H "x-revalidate-secret: $REVALIDATE_SECRET"`.
+The sitemap files (`sitemap-static.xml` and every per-type chunk) are prerendered at build time and
+rebuilt **at most once an hour** (`export const revalidate = 3600` in each route;
+`lib/sitemap.ts`'s `SITEMAP_REVALIDATE_SECONDS`/`SITEMAP_FETCH_INIT`): the first request after a
+file's hour is up gets the cached copy while Next rebuilds it in the background, so neither a
+visitor nor Googlebot ever waits on the backend. Their backend fetches use the same one-hour window
+plus `tags: ['sitemap']`. Don't rely on `revalidateTag('sitemap')` alone: Next 14 never checks tags
+on a cached route-handler response (only on fetch/page entries), so before the hourly timer the
+files stayed frozen at their build-time content until the next deploy (found 2026-12-21: the live
+sitemap still had the 18 Dec catalogue). `POST /api/revalidate-sitemap` (called by the backend after
+each daily sync and availability run, see backend `CLAUDE.md`) now only drops the cached fetches so
+the next hourly rebuild reads fresh data. To force it manually:
+`curl -X POST https://neop.events/api/revalidate-sitemap -H "x-revalidate-secret: $REVALIDATE_SECRET"`.
+If a backend call fails during a rebuild, `onSitemapBackendError` throws and Next keeps serving the
+previous file (retrying after ~30 s) rather than caching an empty sitemap; during `next build` it
+degrades to an empty list instead so a backend outage can't fail the image build. Chunk routes keep
+`dynamicParams = false` but prerender one spare (empty, unlisted) chunk per type and language, so
+a catalogue that crosses a 45,000-URL boundary between deploys already has its next file.
 Unlike the old `generateSitemaps()`-based design (which 404d under `next dev` regardless of any
 code change, a framework limitation), these are plain Route Handlers and work fine under
 `next dev` too — confirmed by actually curling `/sitemap.xml` and a `/sitemap-performer-{lang}-1.xml`
