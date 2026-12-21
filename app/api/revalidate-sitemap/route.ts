@@ -4,20 +4,18 @@ import { SITE_URL } from '@/lib/site';
 import { allSitemapChunks, getSitemapCounts, sitemapFilename, SITEMAP_TAG } from '@/lib/sitemap';
 
 /**
- * On-demand trigger for the static sitemap/robots routes (see
- * app/api/sitemap/, app/robots.ts). Called by the backend's daily sync job
- * (backend/src/sync/run.ts) once new data has landed in Postgres, so the
- * sitemap only regenerates when there's actually something new — never on a
- * runtime timer that could coincide with the backend being asleep.
+ * On-demand trigger for the sitemap routes (see app/api/sitemap/,
+ * app/robots.ts). Called by the backend's daily sync and availability jobs
+ * (backend/src/sync/revalidate.ts) once new data has landed in Postgres.
  *
- * `revalidateTag` only marks the cache stale; by itself, whoever makes the
- * *next* request (e.g. a crawler) would be the one to pay for regenerating
- * it. So after invalidating, this self-fetches robots.txt, the sitemap
- * index, the static-pages sitemap, and every per-type/language/chunk sitemap
- * file, which forces Next to regenerate and re-cache all of them right here,
- * before anything else asks. (robots.txt itself only ever points at the one
- * index URL now, so — unlike before — the child sitemap URLs have to be
- * enumerated directly via lib/sitemap.ts rather than scraped out of it.)
+ * `revalidateTag` drops the cached *backend fetches* behind the sitemap. It
+ * does not touch the cached sitemap files themselves: Next 14 never checks
+ * tags on a cached route-handler response, so those are rebuilt on their own
+ * hourly timer instead (`revalidate = 3600` in each route, see
+ * lib/sitemap.ts's SITEMAP_REVALIDATE_SECONDS) and pick up the fresh data at
+ * their next rebuild. The self-fetch below still requests every file — it
+ * starts that rebuild for any file whose hour is already up, and fills in
+ * files that aren't cached yet — via the same lib/sitemap.ts filename list.
  */
 export async function POST(request: Request): Promise<NextResponse> {
   const secret = process.env.REVALIDATE_SECRET;
