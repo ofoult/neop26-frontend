@@ -10,6 +10,7 @@
 
 import { API_BASE } from '@/lib/api';
 import { routing } from '@/i18n/routing';
+import { INDEXED_LOCALES } from '@/lib/indexedLocales';
 
 export const SITEMAP_TAG = 'sitemap';
 
@@ -114,7 +115,8 @@ export function allSitemapChunks(counts: SitemapCounts, spareChunks = 0): Sitema
   const out: SitemapChunkRef[] = [];
   for (const type of SITEMAP_RESOURCE_TYPES) {
     const chunks = chunkCount(countFor(counts, type)) + spareChunks;
-    for (const lang of routing.locales) {
+    // Noindex locales (lib/indexedLocales.ts) get no sitemap files at all.
+    for (const lang of INDEXED_LOCALES) {
       for (let chunkOneBased = 1; chunkOneBased <= chunks; chunkOneBased++) {
         out.push({ type, lang, chunkOneBased });
       }

@@ -12,6 +12,7 @@ import { Analytics } from '@vercel/analytics/next';
 import { routing, type Locale } from '@/i18n/routing';
 import { isRtlLocale } from '@/lib/rtl';
 import { ogAlternateLocales, ogLocale } from '@/lib/hreflang';
+import { isIndexedLocale } from '@/lib/indexedLocales';
 
 const sans = Schibsted_Grotesk({
   subsets: ['latin'],
@@ -68,6 +69,9 @@ export async function generateMetadata({ params }: { params: { locale: string } 
       title,
       description,
     },
+    // Live for visitors, kept out of search indexes (lib/indexedLocales.ts).
+    // Pages that set their own `robots` (past events) are already noindex.
+    ...(isIndexedLocale(locale) ? {} : { robots: { index: false, follow: true } }),
   };
 }
 
