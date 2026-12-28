@@ -92,6 +92,12 @@ Frontend for browsing/booking Gigsberg events (browse, event detail, checkout, c
   hardcoded "seating plan" suffix; and `app/[locale]/checkout/page.tsx` has hardcoded example placeholders
   (name/email/phone/card fields) plus `'Apple Pay'`/`'PayPal'` payment-method labels (arguably
   fine to leave as brand names, but not routed through `t()` either way).
+- **Live but not indexed**: `lib/indexedLocales.ts`'s `NOINDEX_LOCALES` (`nl`, `hu`, `hr`, `he`, `sv`
+  since 2026-12-22) stay fully usable, but their pages get `noindex, follow` (set in
+  `app/[locale]/layout.tsx`'s metadata), they have no sitemap files (`sitemap-*-nl-*.xml` 404s,
+  `sitemap-static.xml` skips them) and they're left out of every page's hreflang alternates. Chosen
+  from 90 days of GA4 + Search Console data: ~13% of Google + AI visits and ~7% of ticket clicks
+  for ~36% of the sitemap's URLs. Remove a locale from that list to bring it back.
 - **Adding a new translated string**: add the English key to `messages/en.json` first, then add
   the same key with a real translation to `messages/fr.json`, `messages/es.json`,
   `messages/de.json`, `messages/he.json` before merging — never leave a locale file missing a key

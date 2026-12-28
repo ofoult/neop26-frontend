@@ -1,5 +1,5 @@
 // The fixed/bounded set of pages (home, /browse, category and subcategory
-// pages) across every locale, combined into one file — small enough (a few
+// pages) across every indexed locale (lib/indexedLocales.ts), combined into one file — small enough (a few
 // dozen paths × 14 locales) that splitting it per language like the
 // performer/event/venue chunks would just create near-duplicate tiny files
 // for no benefit. Reached via middleware.ts's rewrite of /sitemap-static.xml.
@@ -7,7 +7,7 @@
 import { API_BASE } from '@/lib/api';
 import { CATEGORIES } from '@/lib/categories';
 import { localePath } from '@/lib/hreflang';
-import { routing } from '@/i18n/routing';
+import { INDEXED_LOCALES } from '@/lib/indexedLocales';
 import { SITE_URL } from '@/lib/site';
 import { onSitemapBackendError, SITEMAP_FETCH_INIT } from '@/lib/sitemap';
 import { renderUrlset, xmlResponse, type SitemapUrlEntry } from '@/lib/sitemapXml';
@@ -50,7 +50,7 @@ export async function GET() {
 
   const entries: SitemapUrlEntry[] = [];
   for (const { path, changefreq, priority } of fixedPaths) {
-    for (const lang of routing.locales) {
+    for (const lang of INDEXED_LOCALES) {
       entries.push({ loc: `${SITE_URL}${localePath(path, lang)}`, changefreq, priority });
     }
   }

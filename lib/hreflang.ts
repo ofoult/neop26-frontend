@@ -1,4 +1,5 @@
 import { routing } from '@/i18n/routing';
+import { INDEXED_LOCALES } from '@/lib/indexedLocales';
 
 // Open Graph wants a `language_TERRITORY` locale tag, not a bare language code.
 const OG_LOCALE: Record<string, string> = {
@@ -30,12 +31,12 @@ export function localePath(path: string, locale: string): string {
 }
 
 /**
- * hreflang alternates for `path` across every supported locale (plus
- * x-default), as paths relative to metadataBase — for `Metadata.alternates.languages`.
+ * hreflang alternates for `path` across every indexed locale (plus
+ * x-default; see lib/indexedLocales.ts for the noindex ones), as paths relative to metadataBase — for `Metadata.alternates.languages`.
  */
 export function hreflangAlternates(path: string): Record<string, string> {
   const languages: Record<string, string> = {};
-  for (const locale of routing.locales) {
+  for (const locale of INDEXED_LOCALES) {
     languages[locale] = localePath(path, locale);
   }
   languages['x-default'] = path;
